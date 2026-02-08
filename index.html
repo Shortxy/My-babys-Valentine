@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For My Valentine 💌</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root {
+      --bg: #fff5f8;
+      --card-bg: #ffffff;
+      --accent: #ff6fa8;
+      --accent-dark: #ff3f86;
+      --text-main: #333333;
+      --text-soft: #777777;
+      --yes: #4cd964;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #ffe0ec 0, #fff5f8 40%, #ffffff 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Floating hearts background */
+    .heart {
+      position: fixed;
+      font-size: 18px;
+      color: #ff9ac2;
+      opacity: 0.7;
+      animation: floatUp 10s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.9);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-120vh) translateX(40px) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 480px;
+      width: 100%;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px 22px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      background: rgba(255, 111, 168, 0.08);
+      border-radius: 50%;
+      top: -120px;
+      right: -80px;
+      z-index: -1;
+    }
+
+    .step-indicator {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    h1, h2 {
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 26px;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: 22px;
+      line-height: 1.3;
+    }
+
+    p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-soft);
+      margin-bottom: 18px;
+    }
+
+    .emoji {
+      font-size: 32px;
+      margin-bottom: 10px;
+      animation: bounce 1.4s infinite;
+      transform-origin: center;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-6px); }
+      60% { transform: translateY(-3px); }
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+      background: var(--accent-dark);
+    }
+
+    button.secondary {
+      background: #ffe4f0;
+      color: var(--accent-dark);
+      box-shadow: none;
+    }
+
+    button.secondary:hover {
+      background: #ffd0e6;
+    }
+
+    button.yes {
+      background: var(--yes);
+    }
+
+    button.yes:hover {
+      background: #35c24f;
+    }
+
+    .tiny {
+      font-size: 11px;
+      color: var(--text-soft);
+      margin-top: 10px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fff0f6;
+      color: var(--accent-dark);
+      font-size: 11px;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .tag span {
+      font-size: 14px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .final-message {
+      font-size: 16px;
+      margin-top: 6px;
+    }
+
+    .confetti {
+      font-size: 20px;
+      margin-top: 8px;
+    }
+
+    @media (min-width: 600px) {
+      .card {
+        padding: 32px 30px 26px;
+      }
+      h1 {
+        font-size: 28px;
+      }
+      h2 {
+        font-size: 24px;
+      }
+      p {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating hearts (background) -->
+  <span class="heart" style="left: 10%; animation-delay: 0s;">❤</span>
+  <span class="heart" style="left: 25%; animation-delay: 2s; font-size: 22px;">❤</span>
+  <span class="heart" style="left: 40%; animation-delay: 4s;">❤</span>
+  <span class="heart" style="left: 60%; animation-delay: 1s; font-size: 20px;">❤</span>
+  <span class="heart" style="left: 75%; animation-delay: 3s;">❤</span>
+  <span class="heart" style="left: 88%; animation-delay: 5s; font-size: 24px;">❤</span>
+
+  <div class="container">
+    <div class="card fade-in">
+      <!-- STEP 1 -->
+      <div class="step step-1">
+        <div class="tag">
+          <span>💌</span> <span>For you</span>
+        </div>
+        <div class="emoji">👀</div>
+        <div class="step-indicator">Step 1</div>
+        <h1>Mweheheheh, I made you something special.<h1>
+        <p>
+          Eversince you've been in my life, I've been thinking about how much you mean to me.
+        </p>
+        <div class="buttons">
+          <button onclick="nextStep(2)">
+            Continue
+            <span>➜</span>
+          </button>
+        </div>
+        <div class="tiny">P.S. It’s safe. Just dangerously cute.</div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step step-2 hidden">
+        <div class="tag">
+          <span>✨</span> <span>True story</span>
+        </div>
+        <div class="emoji">😊</div>
+        <div class="step-indicator">Step 2</div>
+        <h2>Thank God I met you baby</h2>
+        <p>
+         I love the way you laugh, the way you smile, the way you take care of me, the way you always stay by myside and support me, when you give it your best to make me happy.
+         Your kindness, your warmth, your intelligence, your beauty, your sense of silly humor, and everything about you just makes me proud so lucky and grateful to have you in my life. I really do love you soo muchh baby mwehehehe, and I mean it baby with all of my heart.
+        </p>
+        <p>
+          So I wanted to do something a little different… something that feels as
+          thoughtful as you deserve.
+        </p>
+        <div class="buttons">
+          <button class="secondary" onclick="nextStep(1)">Back</button>
+          <button onclick="nextStep(3)">
+            Go on
+            <span>💫</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step step-3 hidden">
+        <div class="tag">
+          <span>😘</span> <span>Feelings from my heart</span>
+        </div>
+        <div class="emoji">🤪</div>
+        <div class="step-indicator">Step 3</div>
+        <h2>So this is my way to ask you out</h2>
+        <p>
+          I know you overthink things, but I want you to know that you're mine and the only one I want to be with for the rest of my life. I want to be the one who makes you smile every day, who supports you through thick and thin, and who loves you unconditionally. And I promise I will never ever leave you or let you down or hurt you baby mwah.
+        </p>
+        <p>
+          And I know you've waited super long for me to ask you out mweheehehe and hoped that I was physically able to ask you out baby, but I hope this is a cute and fun way to finally ask you out and show you how much I care about you and want to be with you. I hope you like it, my baby mwehehehe.
+        </p>
+        <div class="buttons">
+          <button class="secondary" onclick="nextStep(2)">Back</button>
+          <button onclick="nextStep(4)">
+            Show me
+            <span>❤️</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 4 (THE ASK) -->
+      <div class="step step-4 hidden">
+        <div class="tag">
+          <span>❤️</span> <span>Important question</span>
+        </div>
+        <div class="emoji">🌹</div>
+        <div class="step-indicator">Final step</div>
+        <h2>My love, Will you be my Valentine?</h2>
+        <p>
+          I’d really love to spend Valentine’s Day with you
+          <!-- You can personalize this line: e.g. “go out for coffee”, “take you to dinner”, etc. -->
+          — just us, silly us, and a day full of love and new memmories. What do you say?
+        </p>
+        <div class="buttons">
+          <button class="yes" onclick="answer('yes')">
+            FUCK YES
+            <span>🥹</span>
+          </button>
+          <button onclick="answer('absolutely')">
+            Absolutely yes
+            <span>💖</span>
+          </button>
+        </div>
+        <div class="tiny">There is no “no” button. I checked. Twice, Blee. </div>
+      </div>
+
+      <!-- STEP 5 (AFTER ANSWER) -->
+      <div class="step step-5 hidden">
+        <div class="tag">
+          <span>🎉</span> <span>My babys best answer EVERRRRR!!!!</span>
+        </div>
+        <div class="emoji">💘</div>
+        <h2>Thank you soo much my babyyy, I fucking love you soo muchh</h2>
+        <p class="final-message">
+          Thank you soo much my baby for choosing me!!! I knew it you were going to choose me evern tho I have some flaws 😝
+          Now i can finally do all of my plans freely mwehehhehe, I assure you its worth your while babyyy mwehhehehe
+        </p>
+        <p>
+          <!-- You can customize this with your actual plan -->
+          How about we plan something for
+          <strong>Valentine’s Day</strong>—Lets plan something out together my baby mwah 💕
+        </p>
+        <div class="confetti">✨🎊✨</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const steps = document.querySelectorAll(".step");
+
+    function showStep(stepNumber) {
+      steps.forEach((step, index) => {
+        if (index === stepNumber - 1) {
+          step.classList.remove("hidden");
+          step.classList.add("fade-in");
+        } else {
+          step.classList.add("hidden");
+          step.classList.remove("fade-in");
+        }
+      });
+    }
+
+    function nextStep(stepNumber) {
+      showStep(stepNumber);
+    }
+
+    function answer(type) {
+      // You could customize based on type if you want different messages
+      showStep(5);
+    }
+  </script>
+</body>
+</html>
